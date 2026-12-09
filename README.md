@@ -1,15 +1,20 @@
-
 # DemandIQ – Business Optimization & Demand Forecasting Platform
 
-An end-to-end retail demand forecasting and inventory optimization platform built using Python, Machine Learning, SQL and Streamlit.
+An end-to-end retail demand forecasting and inventory optimization platform built using Python, Machine Learning, SQL, and Streamlit.
 
-DemandIQ analyzes historical retail demand, predicts future product demand, identifies inventory risks and generates data-driven replenishment recommendations to support better business decisions.
+DemandIQ analyzes historical retail demand, predicts future product demand, identifies inventory risks, and generates data-driven replenishment recommendations to support better business decisions.
+
+<p align="center">
+  <a href="https://business-optimization-demand-forecasting-platform-jnw9unnwa2qz.streamlit.app/">
+    <strong>🚀 Launch Live DemandIQ Dashboard</strong>
+  </a>
+</p>
 
 ---
 
-## Project Overview
+## 1. Project Overview
 
-Retail businesses need to balance product availability with inventory costs. Poor demand forecasting can result in stockouts, excess inventory and inefficient purchasing decisions.
+Retail businesses need to balance product availability with inventory costs. Poor demand forecasting can result in stockouts, excess inventory, and inefficient purchasing decisions.
 
 DemandIQ addresses this challenge through a data-driven workflow that combines:
 
@@ -24,32 +29,30 @@ DemandIQ addresses this challenge through a data-driven workflow that combines:
 
 The project uses a synthetic retail dataset for demonstration and experimentation.
 
----
+## 2. Live Demo
 
-## Live Demo
+**[Open DemandIQ Dashboard](https://business-optimization-demand-forecasting-platform-jnw9unnwa2qz.streamlit.app/)**
 
-**[Launch DemandIQ Dashboard](https://business-optimization-demand-forecasting-platform-jnw9unnwa2qz.streamlit.app/)**
+Explore interactive demand analytics, model evaluation, inventory optimization, and business recommendations.
 
-Explore interactive demand forecasting, model evaluation, inventory optimization, and business recommendations.
+## 3. Key Features
 
----
+### 3.1 Data Ingestion and Validation
 
-## Key Features
-
-### 1. Data Ingestion and Validation
 - Load retail demand data from CSV files.
 - Validate required columns and data types.
 - Detect missing values and duplicate records.
-- Validate inventory, demand and lead-time information.
+- Validate inventory, demand, and lead-time information.
 
-### 2. Data Preprocessing and Exploratory Analysis
-- Calculate revenue, cost and profit.
+### 3.2 Data Preprocessing and Exploratory Analysis
+
+- Calculate revenue, cost, and profit.
 - Calculate profit margins.
 - Extract calendar features.
-- Aggregate demand by month, store and product.
-- Identify high-demand products, stores and categories.
+- Aggregate demand by month, store, and product.
+- Identify high-demand products, stores, and categories.
 
-### 3. Demand Forecasting
+### 3.3 Demand Forecasting
 
 Implemented forecasting approaches:
 
@@ -60,22 +63,23 @@ Implemented forecasting approaches:
 | XGBoost | Gradient boosting demand prediction |
 
 Evaluation metrics:
+
 - Mean Absolute Error (MAE)
 - Root Mean Squared Error (RMSE)
 - Mean Absolute Percentage Error (MAPE)
 
 Models are evaluated using a chronological train-test split to avoid randomly mixing future and historical observations.
 
-### 4. Future Demand Forecasting
+### 3.4 Future Demand Forecasting
 
 The platform generates recursive 30-day demand forecasts using Random Forest.
 
 - Forecast demand for each store-product combination.
 - Generate daily future predictions.
 - Use previous predictions as inputs for subsequent forecast steps.
-- Aggregate predicted demand by product, store and date.
+- Aggregate predicted demand by product, store, and date.
 
-### 5. Forecast-Driven Inventory Optimization
+### 3.5 Forecast-Driven Inventory Optimization
 
 Inventory recommendations use predicted future demand rather than relying exclusively on historical average demand.
 
@@ -90,13 +94,14 @@ Implemented calculations include:
 - Recommended reorder quantity
 
 Inventory categories:
+
 - Stockout Risk
 - Healthy
 - Overstock Risk
 
 The safety-stock calculation uses a configurable Z-score, with 1.65 as the default assumption.
 
-### 6. Business Recommendations
+### 3.6 Business Recommendations
 
 The recommendation engine combines inventory requirements and product pricing to generate:
 
@@ -105,7 +110,7 @@ The recommendation engine combines inventory requirements and product pricing to
 - Estimated replenishment costs
 - Current inventory valuation
 
-### 7. Interactive Streamlit Dashboard
+### 3.7 Interactive Streamlit Dashboard
 
 The dashboard provides:
 
@@ -120,9 +125,7 @@ The dashboard provides:
 - Business recommendations
 - Store and product filters
 
----
-
-## 8.System Architecture
+## 4. System Architecture
 
 The following diagram illustrates the end-to-end workflow, from retail demand data ingestion to forecasting, inventory optimization, and business recommendations.
 
@@ -144,35 +147,41 @@ flowchart TD
 
 See [architecture documentation](docs/architecture.md) for the Mermaid source.
 
+## 5. Dashboard Screenshots
 
-## 9. Dashboard Screenshots
+### 5.1 Dashboard Overview
 
-### 1. Dashboard Overview
 ![Dashboard Overview](docs/images/dashboard-overview.png)
 
-### 2. Demand Analytics
+### 5.2 Demand Analytics
+
 ![Demand Analytics](docs/images/demand-analytics.png)
 
-### 3. Forecast Model Evaluation
+### 5.3 Forecast Model Evaluation
+
 ![Forecast Model Evaluation](docs/images/model-evaluation.png)
 
-### 4. 30-Day Future Demand Forecast
+### 5.4 30-Day Future Demand Forecast
+
 ![Future Demand Forecast](docs/images/future-demand-forecast.png)
 
-### 5. Forecast-Driven Inventory Optimization
+### 5.5 Forecast-Driven Inventory Optimization
+
 ![Inventory Optimization](docs/images/inventory-optimization.png)
 
-### 6. Inventory Coverage Analysis
+### 5.6 Inventory Coverage Analysis
+
 ![Inventory Coverage](docs/images/inventory-coverage.png)
 
-### 7. Business Recommendations
+### 5.7 Business Recommendations
+
 ![Business Recommendations](docs/images/business-recommendations.png)
 
-### 8. Methodology
+### 5.8 Methodology
+
 ![Methodology](docs/images/methodology.png)
 
-
-## Technology Stack
+## 6. Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -181,58 +190,15 @@ See [architecture documentation](docs/architecture.md) for the Mermaid source.
 | Machine Learning | Scikit-learn, XGBoost |
 | Visualization | Plotly |
 | Dashboard | Streamlit |
-| Database | PostgreSQL |
 | SQL | SQL queries and schema |
+| Database Integration | PostgreSQL planned |
 | Testing | Pytest |
 | Environment | Python Virtual Environment |
 | Version Control | Git, GitHub |
 
----
+## 7. Dataset
 
-## Project Architecture
-
-```text
-                Retail Demand Dataset
-                         |
-                         v
-                 Data Ingestion
-                         |
-                         v
-                Data Validation
-                         |
-                         v
-                Data Preprocessing
-                         |
-                         v
-               Exploratory Analysis
-                         |
-                         v
-                Feature Engineering
-                         |
-                         v
-                Demand Forecasting
-                 /             \
-                v               v
-        Model Evaluation   Future Forecasting
-                                |
-                                v
-                    Forecast-Driven Inventory
-                                |
-                                v
-                    Safety Stock & Reorder
-                                |
-                                v
-                     Business Recommendations
-                                |
-                                v
-                     Streamlit Dashboard
-```
-
----
-
-## Dataset
-
-The project includes a synthetic retail demand dataset with:
+The project includes a synthetic retail demand dataset with the following attributes:
 
 | Attribute | Description |
 |---|---|
@@ -249,17 +215,17 @@ The project includes a synthetic retail demand dataset with:
 
 ### Sample Dataset Statistics
 
-- Historical period: January 2025 – June 2026
-- Daily records: 4,368
-- Stores: 2
-- Products: 4
-- Store-product combinations: 8
+| Attribute | Value |
+|---|---:|
+| Historical period | January 2025 – June 2026 |
+| Daily records | 4,368 |
+| Stores | 2 |
+| Products | 4 |
+| Store-product combinations | 8 |
 
 **Note:** The dataset is synthetically generated. Results are intended for demonstration and technical evaluation, not as evidence of real-world business performance.
 
----
-
-## Forecasting Results
+## 8. Forecasting Results
 
 The initial chronological holdout evaluation produced the following results:
 
@@ -273,11 +239,9 @@ Random Forest achieved the lowest MAE and RMSE in this evaluation, while XGBoost
 
 These results are specific to the synthetic dataset and evaluation setup.
 
-The holdout evaluation uses observed historical lag features for one-step-ahead predictions. The separate future forecasting module uses recursive predictions for its 30-day horizon.
+**Evaluation note:** The holdout evaluation uses observed historical lag features for one-step-ahead predictions. The separate future forecasting module uses recursive predictions for its 30-day horizon. These are different evaluation settings and should not be interpreted as equivalent forecasting results.
 
----
-
-## Inventory Optimization Methodology
+## 9. Inventory Optimization Methodology
 
 The inventory module uses the following concepts:
 
@@ -301,11 +265,9 @@ Forecasted demand over the 30-day planning horizon plus safety stock.
 
 The quantity required to bring current inventory up to the calculated target stock.
 
-These calculations are simplified planning assumptions. Actual inventory decisions may also require supplier constraints, outstanding purchase orders, demand uncertainty and holding costs.
+These calculations are simplified planning assumptions. Actual inventory decisions may also require supplier constraints, outstanding purchase orders, demand uncertainty, and holding costs.
 
----
-
-## Project Structure
+## 10. Project Structure
 
 ```text
 Business-Optimization-Demand-Forecasting-Platform/
@@ -324,11 +286,11 @@ Business-Optimization-Demand-Forecasting-Platform/
 │       └── retail_demand_daily.csv
 │
 ├── docs/
+│   ├── architecture.md
+│   └── images/
 │
 ├── models/
-│
 ├── notebooks/
-│
 ├── reports/
 │
 ├── sql/
@@ -339,32 +301,13 @@ Business-Optimization-Demand-Forecasting-Platform/
 │
 ├── src/
 │   ├── data_ingestion/
-│   │   ├── load_data.py
-│   │   └── generate_sample_data.py
-│   │
 │   ├── preprocessing/
-│   │   └── preprocess.py
-│   │
 │   ├── exploratory_analysis/
-│   │   └── analysis.py
-│   │
 │   ├── feature_engineering/
-│   │   └── features.py
-│   │
 │   ├── forecasting/
-│   │   ├── train.py
-│   │   └── future.py
-│   │
 │   ├── model_evaluation/
-│   │   └── metrics.py
-│   │
 │   ├── inventory_optimization/
-│   │   ├── inventory.py
-│   │   └── forecast_inventory.py
-│   │
 │   ├── business_optimization/
-│   │   └── recommendations.py
-│   │
 │   └── utils/
 │
 ├── tests/
@@ -380,11 +323,9 @@ Business-Optimization-Demand-Forecasting-Platform/
 └── README.md
 ```
 
----
+## 11. Installation and Setup
 
-## Installation and Setup
-
-### 1. Clone the repository
+### 11.1 Clone the repository
 
 ```bash
 git clone https://github.com/Yug2812/Business-Optimization-Demand-Forecasting-Platform.git
@@ -392,13 +333,13 @@ git clone https://github.com/Yug2812/Business-Optimization-Demand-Forecasting-Pl
 cd Business-Optimization-Demand-Forecasting-Platform
 ```
 
-### 2. Create a virtual environment
+### 11.2 Create a virtual environment
 
 ```bash
 python3 -m venv .venv
 ```
 
-### 3. Activate the environment
+### 11.3 Activate the environment
 
 macOS / Linux:
 
@@ -412,14 +353,14 @@ Windows:
 .venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### 11.4 Install dependencies
 
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 5. Generate sample data (optional)
+### 11.5 Generate sample data (optional)
 
 ```bash
 python -c "from src.data_ingestion.generate_sample_data import generate_retail_demand; generate_retail_demand()"
@@ -427,7 +368,7 @@ python -c "from src.data_ingestion.generate_sample_data import generate_retail_d
 
 This generates the daily synthetic retail dataset.
 
-### 6. Run the dashboard
+### 11.6 Run the dashboard
 
 ```bash
 streamlit run dashboard/app.py
@@ -439,9 +380,7 @@ Open the local URL displayed in your terminal, usually:
 http://localhost:8501
 ```
 
----
-
-## Running Tests
+## 12. Running Tests
 
 Run the complete test suite:
 
@@ -463,9 +402,7 @@ pytest tests/test_forecast_inventory.py -v
 
 The project currently has **23 passing tests**.
 
----
-
-## Future Improvements
+## 13. Future Improvements
 
 Potential extensions include:
 
@@ -478,24 +415,19 @@ Potential extensions include:
 - Inventory holding and stockout cost optimization.
 - Automated model retraining.
 - Forecast monitoring and drift detection.
-- Cloud deployment.
 
----
-
-## Disclaimer
+## 14. Disclaimer
 
 DemandIQ is an educational and portfolio demonstration project using synthetic retail demand data.
 
-Forecasts, inventory classifications and purchasing recommendations are estimates based on simplified assumptions. They should not be treated as guaranteed business outcomes or production purchasing instructions.
+Forecasts, inventory classifications, and purchasing recommendations are estimates based on simplified assumptions. They should not be treated as guaranteed business outcomes or production purchasing instructions.
 
----
-
-## Author
+## 15. Author
 
 **Yug Hiranandani**
 
 B.Tech – Computer Science and Finance
 
-GitHub: [Yug2812](https://github.com/Yug2812)
-
-Project: [Business Optimization & Demand Forecasting Platform](https://github.com/Yug2812/Business-Optimization-Demand-Forecasting-Platform)
+- GitHub: [Yug2812](https://github.com/Yug2812)
+- Project Repository: [Business Optimization & Demand Forecasting Platform](https://github.com/Yug2812/Business-Optimization-Demand-Forecasting-Platform)
+- Live Application: [DemandIQ Dashboard](https://business-optimization-demand-forecasting-platform-jnw9unnwa2qz.streamlit.app/)
