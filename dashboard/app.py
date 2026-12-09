@@ -48,42 +48,136 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
+    /* Main application background and default text */
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {
         background-color: #0b1120;
         color: #e5e7eb;
     }
 
-    [data-testid="stSidebar"] {
-        background-color: #111827;
+    /* Keep Streamlit's top header dark instead of white */
+    header[data-testid="stHeader"] {
+        background: #0b1120 !important;
+        border-bottom: 1px solid #263449;
     }
 
+    [data-testid="stToolbar"] {
+        background: #0b1120 !important;
+    }
+
+    /* Sidebar surface and readable text */
+    [data-testid="stSidebar"] {
+        background: #111827 !important;
+        border-right: 1px solid #263449;
+    }
+
+    [data-testid="stSidebar"] > div:first-child {
+        background: #111827 !important;
+    }
+
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: #e5e7eb !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+        color: #aab6c8 !important;
+    }
+
+    /* Sidebar select boxes */
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {
+        background: #1e293b !important;
+        border: 1px solid #475569 !important;
+        color: #f8fafc !important;
+    }
+
+    [data-testid="stSidebar"] [data-baseweb="select"] input,
+    [data-testid="stSidebar"] [data-baseweb="select"] div {
+        color: #f8fafc;
+    }
+
+    /* Sidebar buttons */
+    [data-testid="stSidebar"] .stButton button {
+        background: #14b8a6 !important;
+        color: #06201d !important;
+        border: 1px solid #2dd4bf !important;
+        font-weight: 600;
+    }
+
+    [data-testid="stSidebar"] .stButton button:hover {
+        background: #2dd4bf !important;
+        border-color: #5eead4 !important;
+    }
+
+    /* High-contrast sidebar collapse/expand controls.
+       These selectors cover common Streamlit versions. */
+    [data-testid="stSidebarCollapseButton"] button,
+    [data-testid="stSidebarCollapsedControl"] button,
+    [data-testid="stHeader"] button {
+        background: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid #64748b !important;
+        border-radius: 8px !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stSidebarCollapseButton"] button svg,
+    [data-testid="stSidebarCollapsedControl"] button svg,
+    [data-testid="stHeader"] button svg {
+        fill: #f8fafc !important;
+        color: #f8fafc !important;
+        stroke: #f8fafc !important;
+    }
+
+    [data-testid="stSidebarCollapseButton"] button:hover,
+    [data-testid="stSidebarCollapsedControl"] button:hover,
+    [data-testid="stHeader"] button:hover {
+        background: #334155 !important;
+        border-color: #2dd4bf !important;
+    }
+
+    /* Metric cards */
     [data-testid="stMetric"] {
-        background-color: #172033;
+        background: #172033;
         border: 1px solid #263449;
         padding: 16px;
         border-radius: 12px;
     }
 
     [data-testid="stMetricLabel"] {
-        color: #9ca3af;
+        color: #aab6c8 !important;
     }
 
     [data-testid="stMetricValue"] {
-        color: #f8fafc;
+        color: #f8fafc !important;
     }
 
     h1, h2, h3 {
-        color: #f8fafc;
+        color: #f8fafc !important;
     }
 
     .subtitle {
-        color: #94a3b8;
+        color: #b6c2d2;
         font-size: 15px;
     }
 
     div[data-testid="stDataFrame"] {
-        border: 1px solid #263449;
+        border: 1px solid #334155;
         border-radius: 10px;
+    }
+
+    /* Improve contrast for dividers and general captions */
+    hr {
+        border-color: #334155 !important;
+    }
+
+    [data-testid="stCaptionContainer"] p {
+        color: #aab6c8;
     }
     </style>
     """,
