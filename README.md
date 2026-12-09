@@ -26,6 +26,14 @@ The project uses a synthetic retail dataset for demonstration and experimentatio
 
 ---
 
+## Live Demo
+
+**[Launch DemandIQ Dashboard](https://business-optimization-demand-forecasting-platform-jnw9unnwa2qz.streamlit.app/)**
+
+Explore interactive demand forecasting, model evaluation, inventory optimization, and business recommendations.
+
+---
+
 ## Key Features
 
 ### 1. Data Ingestion and Validation
